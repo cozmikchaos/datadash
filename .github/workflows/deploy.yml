@@ -1,0 +1,17 @@
+name: Push to Shinyapps
+on:
+  push:
+    branches: [ main ] # Runs automatically when you push code to your main branch
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Install rsconnect and deploy
+        run: |
+          pip install rsconnect-python shiny
+          rsconnect deploy shiny . app.py --title sripdsl-dashboard --force-generate --override-python-version 3.12 --account ${{ secrets.SHINY_ACCOUNT }} --token ${{ secrets.SHINY_TOKEN }} --secret ${{ secrets.SHINY_SECRET }}
